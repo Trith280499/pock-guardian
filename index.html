@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pock Guardian - Giải pháp bảo vệ không gian số cho trẻ em</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            height: 320px;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 4px; }
+
+        .feature-card:hover {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
+        }
+        
+        .toggle-checkbox:checked + .toggle-label { background-color: #f97316; }
+        .toggle-checkbox:checked ~ .toggle-dot { transform: translateX(1.75rem); }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#2563eb',
+                        brandOrange: '#f97316',
+                        light: '#f8fafc',
+                        cardBg: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light text-slate-800 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl mr-2">🛡️</span>
+                    <span class="font-bold text-xl text-secondary tracking-tight">POCK GUARDIAN</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#thuc-trang" class="text-slate-600 hover:text-secondary font-medium transition-colors">Thực trạng</a>
+                    <a href="#giai-phap" class="text-slate-600 hover:text-secondary font-medium transition-colors">Hệ sinh thái</a>
+                    <a href="#huong-dan" class="text-slate-600 hover:text-secondary font-medium transition-colors">Hướng dẫn cài đặt</a>
+                    <a href="#bang-gia" class="text-slate-600 hover:text-secondary font-medium transition-colors">Bảng giá</a>
+                    <a href="#dang-ky" class="px-4 py-2 bg-brandOrange hover:bg-orange-600 text-white font-bold rounded-lg transition-all shadow-sm">Dùng thử ngay</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 text-2xl">☰</button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2">
+            <a href="#thuc-trang" class="block text-slate-600 font-medium mobile-link">Thực trạng</a>
+            <a href="#giai-phap" class="block text-slate-600 font-medium mobile-link">Hệ sinh thái</a>
+            <a href="#huong-dan" class="block text-slate-600 font-medium mobile-link">Hướng dẫn cài đặt</a>
+            <a href="#bang-gia" class="block text-slate-600 font-medium mobile-link">Bảng giá</a>
+            <a href="#dang-ky" class="block text-brandOrange font-bold mobile-link">Đăng ký dùng thử</a>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-20 bg-gradient-to-br from-blue-50 via-white to-orange-50/30 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-secondary text-sm font-semibold mb-6 shadow-sm">
+                <span>🛡️</span> Người gác cổng số tận tụy cho gia đình
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-primary mb-6 leading-tight">
+                Giải pháp bảo vệ <span class="text-secondary">trẻ em</span> <br>toàn diện trên không gian số
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto">
+                Giúp cha mẹ quản lý thiết bị khoa học, chặn đứng nội dung độc hại và nhận cảnh báo thời gian thực trực tiếp qua Telegram/Zalo.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#dang-ky" class="w-full sm:w-auto px-8 py-4 bg-brandOrange text-white text-lg font-bold rounded-xl shadow-md hover:bg-orange-600 transition-all text-center">
+                    Đăng ký dùng thử Miễn Phí
+                </a>
+                <a href="#huong-dan" class="w-full sm:w-auto px-8 py-4 bg-white text-slate-700 text-lg font-bold rounded-xl shadow-sm border border-slate-200 hover:bg-slate-50 transition-all text-center flex items-center justify-center gap-2">
+                    📦 Xem Hướng Dẫn & Tải Bộ Cài ↓
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="thuc-trang" class="py-20 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">🚨 Thực trạng đáng báo động trên Internet</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Không gian mạng ẩn chứa vô số rủi ro tác động trực tiếp đến tâm sinh lý của trẻ em nếu thiếu đi sự định hướng.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-red-500 shadow-sm">
+                        <h4 class="font-bold text-lg text-primary flex items-center gap-2">🔞 Tiếp cận nội dung độc hại</h4>
+                        <p class="text-slate-600 mt-1 text-sm">Các trang web đen, bạo lực, phản động luôn bủa vây và dễ dàng tiếp cận chỉ sau vài cú click chuột vô tình.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-orange-500 shadow-sm">
+                        <h4 class="font-bold text-lg text-primary flex items-center gap-2">🎮 Nghiện Game & Mạng xã hội</h4>
+                        <p class="text-slate-600 mt-1 text-sm">Trẻ mất kiểm soát thời gian, dẫn đến bỏ bê học tập, ảnh hưởng nghiêm trọng đến thị lực và tâm lý bứt rốn.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                        <h4 class="font-bold text-lg text-primary flex items-center gap-2">🛡️ Áp lực quản lý từ xa</h4>
+                        <p class="text-slate-600 mt-1 text-sm">Phụ huynh bận rộn không thể ngồi cạnh con 24/7, đồng thời thiếu các công cụ giám sát thông minh, tinh tế.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
+                    <div class="chart-container" style="height: 280px;">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-4 italic">* Thống kê thực tế tỷ lệ trẻ gặp rủi ro trực tuyến khi không có giám sát</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="giai-phap" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-primary mb-4">✨ Hệ Sinh Thái Công Nghệ Pock Guardian</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Hệ thống bảo vệ đa lớp tương tác mượt mà, giúp phụ huynh nắm bắt và điều khiển tức thì.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <div class="lg:col-span-1 flex flex-col space-y-4">
+                    <div class="feature-card text-left p-5 rounded-xl border border-slate-200 bg-white transition-all duration-200">
+                        <h3 class="text-lg font-bold text-primary flex items-center"><span class="text-2xl mr-3">🖥️</span> Giám sát màn hình</h3>
+                        <p class="text-sm text-slate-500 mt-1">Chụp ảnh màn hình ẩn định kỳ từ xa</p>
+                    </div>
+                    <div class="feature-card text-left p-5 rounded-xl border border-slate-200 bg-white transition-all duration-200">
+                        <h3 class="text-lg font-bold text-primary flex items-center"><span class="text-2xl mr-3">🔒</span> Khóa máy từ xa</h3>
+                        <p class="text-sm text-slate-500 mt-1">Khóa/Mở máy tức thì qua điện thoại</p>
+                    </div>
+                    <div class="feature-card text-left p-5 rounded-xl border border-slate-200 bg-white transition-all duration-200">
+                        <h3 class="text-lg font-bold text-primary flex items-center"><span class="text-2xl mr-3">🛡️</span> USB Guardian</h3>
+                        <p class="text-sm text-slate-500 mt-1">Chìa khóa bảo vệ, chống gỡ phần mềm</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col min-h-[420px]">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-primary mb-3 flex items-center">
+                            <span class="text-2xl mr-2">🤖</span> Điều khiển từ xa qua Telegram/Zalo Bot
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Không cần cài đặt ứng dụng quản lý phức tạp, phụ huynh thao tác trực tiếp qua khung chat tiện lợi. Nhập lệnh là hệ thống thực thi ngay lập tức. Mọi báo cáo và cảnh báo thời gian thực sẽ được tự động đẩy thẳng về điện thoại.
+                        </p>
+                    </div>
+                    <div class="mt-auto border-t border-slate-100 pt-4 w-full">
+                        <div class="bg-slate-900 rounded-xl p-4 border border-slate-700 shadow-xl text-slate-200 font-mono text-xs text-left">
+                            <div class="text-center text-[10px] text-slate-500 mb-2">HÔM NAY 08:30</div>
+                            <div class="bg-slate-800 p-3 rounded-lg border border-slate-700/50">
+                                <div class="font-bold text-sky-400 border-b border-slate-700/60 pb-1 mb-2 flex items-center gap-1">🛡️ POCK GUARDIAN - HỆ THỐNG GIÁM SÁT</div>
+                                <div class="space-y-1 text-[11px] text-slate-300">
+                                    <p class="text-slate-400 italic mb-2">Kính gửi Quý Phụ Huynh, đây là các lệnh để quản lý máy tính của con em:</p>
+                                    <p><span class="text-sky-400">/screen</span> — Chụp màn hình xem con em đang làm gì</p>
+                                    <p><span class="text-sky-400">/cam</span> — Chụp ảnh từ webcam xem ai đang ngồi trước máy</p>
+                                    <p><span class="text-sky-400">/apps</span> — Xem danh sách ứng dụng đang mở</p>
+                                    <p><span class="text-sky-400">/report</span> — Báo cáo hoạt động trong ngày</p>
+                                    <p><span class="text-emerald-400">/enable</span> — Mở hệ thống bảo vệ với USB</p>
+                                    <p><span class="text-amber-400">/disable</span> — Tắt hệ thống bảo vệ, mở máy tính ngay cả khi không USB</p>
+                                    <p><span class="text-amber-400">/start</span> — Xem lại hướng dẫn này</p>
+                                    <p><span class="text-rose-400">/lockscreen</span> — Khóa từ xa</p>
+                                    <p><span class="text-sky-400">/unlockscreen</span> — Mở khóa từ xa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="huong-dan" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-3">🛠️ HƯỚNG DẪN CÀI ĐẶT NHANH</h2>
+                <p class="text-slate-500">Chỉ mất khoảng <span class="font-bold text-secondary">3–5 phút</span> để hoàn tất thiết lập hệ thống POCK Guardian.</p>
+                
+                <div class="mt-8">
+                    <a href="https://github.com/Nguyen36/POCKStorage/releases/download/v1.1/POCK_Guardian_Service.rar" class="inline-flex items-center gap-3 bg-brandOrange hover:bg-orange-600 text-white text-lg font-bold px-8 py-4 rounded-xl shadow-lg shadow-orange-500/20 transition-all transform hover:-translate-y-0.5">
+                        📥 TẢI XUỐNG BỘ CÀI ĐẶT (.RAR)
+                    </a>
+                    <p class="text-xs text-slate-400 mt-2">Bản cập nhật chính thức v1.1 từ máy chủ lưu trữ GitHub</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex gap-4 items-start">
+                    <div class="bg-secondary text-white font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm mt-0.5">1</div>
+                    <div class="space-y-2 flex-1">
+                        <h4 class="font-bold text-lg text-primary">BƯỚC 1: Cắm USB & Mở phần mềm</h4>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1.5">
+                            <li>Cắm USB POCK Guardian vào máy tính cần quản lý.</li>
+                            <li>Mở thư mục USB lên.</li>
+                            <li>Tìm chính xác file: <span class="font-mono bg-slate-200 px-1.5 py-0.5 rounded text-rose-600 font-semibold text-xs">WinServiceHost.exe</span></li>
+                            <li class="font-semibold text-primary">
+                                Nhấp chuột phải vào file → chọn <span class="text-secondary bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">Run as administrator</span> (hoặc Chạy với tư cách quản trị viên).
+                            </li>
+                            <li>Nếu màn hình máy tính hiển thị hộp thoại xác nhận → bấm <span class="font-bold text-slate-900">Yes / Đồng ý</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex gap-4 items-start">
+                    <div class="bg-secondary text-white font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm mt-0.5">2</div>
+                    <div class="space-y-1 flex-1">
+                        <h4 class="font-bold text-lg text-primary">BƯỚC 2: Xác nhận thông báo</h4>
+                        <p class="text-sm text-slate-600">Khi hệ thống xuất hiện cửa sổ thông báo trên màn hình, phụ huynh chỉ cần bấm nút <span class="font-bold text-slate-900 bg-white border px-2 py-0.5 rounded shadow-sm">OK</span> để tiếp tục.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex gap-4 items-start">
+                    <div class="bg-secondary text-white font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm mt-0.5">3</div>
+                    <div class="space-y-3 flex-1">
+                        <h4 class="font-bold text-lg text-primary">BƯỚC 3: Kết nối với điện thoại qua Telegram</h4>
+                        <p class="text-sm text-slate-600">Chờ khoảng <span class="font-semibold text-slate-900">2–3 phút</span> để hệ thống chạy cài đặt tự động. Sau đó màn hình máy tính sẽ hiện hướng dẫn kết nối Telegram cùng một **mã QR**.</p>
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/60 space-y-3">
+                            <h5 class="text-xs uppercase font-bold tracking-wider text-slate-400">Cách quét mã QR bằng điện thoại:</h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-600">
+                                <div class="bg-blue-50/50 p-3 rounded-lg border border-blue-100">
+                                    <span class="font-bold text-blue-600 block mb-1">Cách 1 (Nhanh nhất):</span>
+                                    Mở ứng dụng <span class="font-semibold text-slate-900">Zalo</span> → chọn nút Quét QR → đưa camera vào mã → bấm mở link hiện ra.
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                    <span class="font-bold text-slate-700 block mb-1">Cách 2:</span>
+                                    Mở trực tiếp ứng dụng <span class="font-semibold text-slate-900">Camera</span> của điện thoại → đưa vào mã QR → ấn vào đường link liên kết vừa hiển thị.
+                                </div>
+                            </div>
+                            
+                            <div class="pt-2 text-sm text-slate-600 border-t border-slate-100">
+                                <span class="font-bold text-primary block mb-1">Sau khi đường link được mở:</span>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Nếu máy đã cài sẵn Telegram: Bấm nút <span class="font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded">Start</span>.</li>
+                                    <li>Nếu chưa có Telegram: Tiến hành cài ứng dụng → Đăng nhập số điện thoại → Thực hiện quét lại mã QR trên máy tính một lần nữa → Bấm <span class="font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded">Start</span>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex gap-4 items-start">
+                    <div class="bg-secondary text-white font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-sm mt-0.5">4</div>
+                    <div class="space-y-2 flex-1">
+                        <h4 class="font-bold text-lg text-primary">BƯỚC 4: Hoàn tất</h4>
+                        <p class="text-sm text-slate-600">Sau khi bấm Start để kết nối xong, hệ thống bảo vệ sẽ tự động kích hoạt ngầm.</p>
+                        <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl text-emerald-800 text-sm flex items-start gap-2.5">
+                            <span class="text-lg">📱</span>
+                            <div>
+                                <span class="font-bold block mb-0.5">Kiểm tra ứng dụng Telegram trên điện thoại:</span>
+                                Nếu phụ huynh nhận được tin nhắn trả về: <span class="font-mono bg-white px-1.5 py-0.5 rounded text-emerald-600 font-bold border border-emerald-200">✅ “Hệ thống đã sẵn sàng!”</span> nghĩa là quá trình cài đặt đã thành công trọn vẹn!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white rounded-2xl p-6 mt-8 border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-xl">
+                <div>
+                    <h4 class="font-bold text-lg text-amber-400">📞 TRUNG TÂM HỖ TRỢ KỸ THUẬT KỊCH THỜI</h4>
+                    <p class="text-slate-300 text-sm mt-1">Nếu gặp bất kỳ khó khăn nào trong quá trình thao tác, xin vui lòng liên hệ ngay để hỗ trợ kỹ thuật viên đồng hành:</p>
+                </div>
+                <div class="text-center sm:text-right shrink-0">
+                    <a href="tel:0943243" class="text-2xl font-extrabold text-white block bg-brandOrange px-5 py-2.5 rounded-xl hover:bg-orange-600 transition-colors shadow-md">
+                        Hotline: 0943243
+                    </a>
+                </div>
+            </div>
+            <p class="text-center text-sm text-slate-400 mt-6 font-medium">Cảm ơn Quý Phụ Huynh đã tin tưởng POCK Guardian 💙</p>
+        </div>
+    </section>
+
+    <section id="bang-gia" class="py-20 bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">💰 Bảng giá Dịch vụ Pock Guardian</h2>
+                <p class="text-slate-400">Trải nghiệm đầy đủ tính năng Premium hoàn toàn miễn phí trong vòng 7 ngày đầu tiên.</p>
+            </div>
+
+            <div class="flex justify-center items-center mb-16">
+                <span class="text-sm font-medium mr-3 text-slate-400" id="label-thang">Thanh toán theo tháng</span>
+                <div class="relative inline-block w-14 align-middle select-none">
+                    <input type="checkbox" name="toggle" id="pricing-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" checked/>
+                    <label for="pricing-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-700 cursor-pointer"></label>
+                    <div class="toggle-dot absolute w-5 h-5 bg-white rounded-full pointer-events-none top-[2px] left-[2px] transition-all duration-300"></div>
+                </div>
+                <span class="text-sm font-bold ml-3 text-brandOrange" id="label-nam">Thanh toán theo năm (Tiết kiệm nhất)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+                <div class="bg-slate-800/60 p-8 rounded-2xl border border-slate-700/60 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-200 mb-2">🟢 Gói BASIC</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-white" id="price-basic">890.000đ</span>
+                            <span class="text-slate-400 text-sm" id="period-basic">/ năm</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 border-t border-slate-700/40 pt-4">
+                            <li>🖥️ Chụp màn hình từ xa định kỳ</li>
+                            <li>📝 Xem lịch sử ứng dụng hoạt động</li>
+                            <li>📊 Báo cáo hàng ngày qua email</li>
+                        </ul>
+                    </div>
+                    <a href="#dang-ky" class="block text-center bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-xl mt-8 transition-colors">Đăng ký Basic</a>
+                </div>
+
+                <div class="bg-gradient-to-b from-blue-950 to-slate-900 p-8 rounded-2xl border-2 border-brandOrange relative flex flex-col justify-between shadow-xl">
+                    <span class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-brandOrange text-white text-[10px] uppercase font-bold px-4 py-1 rounded-full whitespace-nowrap">🔥 Được Phụ Huynh Lựa Chọn Nhiều Nhất</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 mt-2">🔵 Gói PRO</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-white" id="price-pro">1.290.000đ</span>
+                            <span class="text-blue-300 text-sm" id="period-pro">/ năm</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-200 border-t border-blue-900 pt-4">
+                            <li>✅ Toàn bộ tính năng gói BASIC</li>
+                            <li>🔒 Khóa / Mở máy từ xa thời gian thực</li>
+                            <li>🛡️ Tặng kèm thiết bị phần cứng USB Guardian</li>
+                            <li>🤖 Đồng bộ điều khiển qua Zalo/Telegram Bot</li>
+                        </ul>
+                    </div>
+                    <a href="#dang-ky" class="block text-center bg-brandOrange hover:bg-orange-600 text-white font-bold py-3.5 px-4 rounded-xl mt-8 transition-all shadow-lg shadow-orange-500/10">Đăng ký PRO ngay</a>
+                </div>
+
+                <div class="bg-slate-800/60 p-8 rounded-2xl border border-slate-700/60 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-200 mb-2">🔴 Gói FAMILY</h3>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-white" id="price-family">2.090.000đ</span>
+                            <span class="text-slate-400 text-sm" id="period-family">/ năm</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 border-t border-slate-700/40 pt-4">
+                            <li>✅ Bao gồm toàn bộ đặc quyền gói PRO</li>
+                            <li>👨‍👩‍👧 Hỗ trợ đồng bộ cùng lúc 3 thiết bị máy tính</li>
+                            <li>☁️ Tự động sao lưu dữ liệu nhật ký bảo vệ</li>
+                        </ul>
+                    </div>
+                    <a href="#dang-ky" class="block text-center bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-xl mt-8 transition-colors">Đăng ký Family</a>
+                </div>
+            </div>
+
+            <div class="max-w-xl mx-auto bg-slate-800/40 rounded-2xl p-6 border border-slate-700/50 mt-16 text-center">
+                <h4 class="font-bold text-base mb-1 text-white">📊 Biên Lợi Nhuận Gộp Mô Hình Vận Hành</h4>
+                <p class="text-xs text-slate-400 mb-6">Cam kết tối ưu hóa chi phí đám mây để duy trì chất lượng hỗ trợ kỹ thuật trọn đời.</p>
+                <div class="chart-container" style="max-width: 260px; height: 260px;">
+                    <canvas id="businessChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dang-ky" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 grid grid-cols-1 md:grid-cols-5 items-stretch">
+                <div class="p-8 md:p-12 md:col-span-3 flex flex-col justify-center">
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Bắt đầu bảo vệ con ngay hôm nay</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Để lại thông tin, đội ngũ kỹ thuật viên sẽ liên hệ gửi tài khoản kích hoạt và hỗ trợ cấu hình từ xa qua Zalo.</p>
+                    
+                    <form action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                        <input type="hidden" name="access_key" value="eb00ab44-10d3-4680-a9f2-78c833612539">
+                        <input type="hidden" name="subject" value="Đăng ký dùng thử Pock Guardian">
+                        
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Họ và tên phụ huynh</label>
+                            <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-secondary text-sm" placeholder="Ví dụ: Nguyễn Văn A">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Số điện thoại (Zalo)</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-secondary text-sm" placeholder="0901234567">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Khu vực sinh sống</label>
+                                <select name="location" required class="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-secondary text-sm">
+                                    <option value="hcm">TP. Hồ Chí Minh</option>
+                                    <option value="hn">Hà Nội</option>
+                                    <option value="dn">Đà Nẵng</option>
+                                    <option value="other">Tỉnh thành khác</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-brandOrange hover:bg-orange-600 text-white font-bold rounded-lg transition-colors text-sm shadow-md mt-2">
+                            Gửi yêu cầu kích hoạt 7 ngày Free
+                        </button>
+                    </form>
+                </div>
+                <div class="hidden md:block md:col-span-2 relative">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Đăng ký trải nghiệm" class="absolute inset-0 w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-primary text-slate-500 py-12 border-t border-slate-800/80 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center">
+                <span class="text-xl mr-2">🛡️</span>
+                <span class="font-bold text-white text-base tracking-tight">POCK GUARDIAN</span>
+            </div>
+            <div class="text-center md:text-right space-y-1">
+                <p class="text-slate-400 font-medium text-xs">Liên hệ hỗ trợ kỹ thuật: <span class="text-white font-bold">0943243</span></p>
+                <p class="text-[11px] text-slate-600">© 2026 Pock Guardian. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Logic bảng giá co giãn theo chu kỳ
+        const toggleBtn = document.getElementById('pricing-toggle');
+        toggleBtn.addEventListener('change', (e) => {
+            const isYearly = e.target.checked;
+            document.getElementById('price-basic').innerText = isYearly ? "890.000đ" : "89.000đ";
+            document.getElementById('period-basic').innerText = isYearly ? "/ năm" : "/ tháng";
+            document.getElementById('price-pro').innerText = isYearly ? "1.290.000đ" : "129.000đ";
+            document.getElementById('period-pro').innerText = isYearly ? "/ năm" : "/ tháng";
+            document.getElementById('price-family').innerText = isYearly ? "2.090.000đ" : "209.000đ";
+            document.getElementById('period-family').innerText = isYearly ? "/ năm" : "/ tháng";
+        });
+
+        // Menu điện thoại
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Khởi tạo biểu đồ rủi ro
+        const riskCtx = document.getElementById('riskChart').getContext('2d');
+        new Chart(riskCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Web đen', 'Nghiện Game', 'Bắt nạt mạng', 'Lừa đảo'],
+                datasets: [{
+                    data: [85, 92, 65, 48],
+                    backgroundColor: ['#ef4444', '#f97316', '#3b82f6', '#6366f1'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // Khởi tạo biểu đồ tài chính
+        const bizCtx = document.getElementById('businessChart').getContext('2d');
+        new Chart(bizCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Lợi nhuận gộp (80%)', 'Cloud Server (12%)', 'Support (8%)'],
+                datasets: [{
+                    data: [80, 12, 8],
+                    backgroundColor: ['#10b981', '#3b82f6', '#f59e0b']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+            }
+        });
+    </script>
+</body>
+</html>
